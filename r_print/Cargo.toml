@@ -1,0 +1,16 @@
+[package]
+name = "r_print"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "r_print"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+jni-sys = "0.4.0"
+jni = { version = "0.21", optional = true }
+
+[features]
+android = ["jni"]
+default = []

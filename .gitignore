@@ -1,0 +1,50 @@
+# Rust
+/target
+**/target
+*.log
+.DS_Store
+.dev/
+
+# Gradle files
+.gradle/
+build/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log/OS Files
+*.log
+
+# Android Studio generated files and folders
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+output.json
+
+# IntelliJ
+*.iml
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Keystore files
+*.keystore
+
+# Android Profiling
+*.hprof
+
+# Macos
+.DS_Store 
+
+# ios
+xcuserdata
+xcuserdata/*
+*.xcuserstate
+
+# kotlin
+.kotlin/
+
+androidApp/release
+keystore.properties
