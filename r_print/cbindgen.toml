@@ -1,0 +1,3 @@
+language = "C"
+sys_includes = []
+include_guard = "R_PRINT_H"

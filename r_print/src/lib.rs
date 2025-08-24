@@ -1,8 +1,23 @@
-#[cfg(target_os = "android")]
+#[cfg(any(
+    target_os = "android",
+    target_os = "macos",
+    target_os = "linux",
+    target_os = "windows"
+))]
 use jni::JNIEnv;
-#[cfg(target_os = "android")]
+#[cfg(any(
+    target_os = "android",
+    target_os = "macos",
+    target_os = "linux",
+    target_os = "windows"
+))]
 use jni::objects::JClass;
-#[cfg(target_os = "android")]
+#[cfg(any(
+    target_os = "android",
+    target_os = "macos",
+    target_os = "linux",
+    target_os = "windows"
+))]
 use jni::sys::jstring;
 
 use std::ffi::CString;
@@ -16,8 +31,13 @@ pub extern "C" fn print_from_rust() -> *const c_char {
 }
 
 // JNI wrapper for Android
-#[cfg(target_os = "android")]
-#[no_mangle]
+#[cfg(any(
+    target_os = "android",
+    target_os = "macos",
+    target_os = "linux",
+    target_os = "windows"
+))]
+#[unsafe(no_mangle)]
 pub extern "C" fn Java_org_example_project_RustLib_printFromRust(
     env: jni::JNIEnv,
     _class: jni::objects::JClass,
@@ -27,4 +47,3 @@ pub extern "C" fn Java_org_example_project_RustLib_printFromRust(
     let output = env.new_string(rust_str).unwrap();
     output.into_raw()
 }
-
